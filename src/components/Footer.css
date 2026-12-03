@@ -1,0 +1,70 @@
+.footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.footer__background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  /* Brighter rays; foreground text retains contrast over the white peak. */
+  opacity: 0.4;
+}
+
+.footer__navigation {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+  width: 100%;
+  padding-bottom: 32px;
+  color: var(--text);
+}
+
+.footer__heading {
+  margin-bottom: 16px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.footer__links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.footer__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.footer__links a:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  color: var(--text);
+}
+
+.footer__navigation > nav, .footer__meta > p {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 599px) {
+  .footer__navigation { gap: 24px; padding-bottom: 24px; }
+}

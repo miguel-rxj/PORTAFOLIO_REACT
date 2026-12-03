@@ -9,7 +9,7 @@ function Contact() {
     <section id="contacto" className="section contact">
       <div className="section__header">
         <span className="badge">Contacto</span>
-        <h2 className="section__title">Trabajemos juntos</h2>
+        <h2 className="section__title">Trabajemos juntos.</h2>
         <p className="section__subtitle">
           Si tienes un proyecto en mente o una oferta, escríbeme.
         </p>
@@ -25,7 +25,7 @@ function Contact() {
             className="card card--hover contact__item"
           >
             <span className="contact__label mono">{enlace.etiqueta}</span>
-            <span className="contact__value">{enlace.valor}</span>
+            <span className="contact__value" translate="no">{enlace.valor}</span>
           </a>
         ))}
       </div>

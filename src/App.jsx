@@ -11,7 +11,7 @@ function App() {
     <>
       <a className="skip-link" href="#contenido">Saltar al contenido</a>
       <Navbar />
-      <main id="contenido">
+      <main id="contenido" tabIndex={-1}>
         <Hero />
         <About />
         <Skills />
