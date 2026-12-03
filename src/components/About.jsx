@@ -13,7 +13,7 @@ function About() {
     <section id="sobre-mi" className="section about">
       <div className="section__header">
         <span className="badge">Sobre mí</span>
-        <h2 className="section__title">Código limpio, diseño con propósito</h2>
+        <h2 className="section__title">Código limpio, diseño con propósito.</h2>
       </div>
 
       <div className="about__grid">

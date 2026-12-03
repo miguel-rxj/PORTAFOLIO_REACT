@@ -5,7 +5,7 @@ function Projects() {
     <section id="proyectos" className="section projects">
       <div className="section__header">
         <span className="badge">Proyectos</span>
-        <h2 className="section__title">Trabajo seleccionado</h2>
+        <h2 className="section__title">Trabajo seleccionado.</h2>
       </div>
 
       <div className="projects__grid">
@@ -16,15 +16,15 @@ function Projects() {
 
             <ul className="pill-list">
               {project.tags.map((tag) => (
-                <li key={tag} className="pill mono">{tag}</li>
+                <li key={tag} className="pill mono" translate="no">{tag}</li>
               ))}
             </ul>
 
             <div className="card__actions">
-              <a href={project.demo} target="_blank" rel="noopener noreferrer" className="btn btn--primary btn--sm">
+              <a href={project.demo} target="_blank" rel="noopener noreferrer" className="btn btn--primary btn--sm" aria-label={`Ver demo de ${project.titulo} (se abre en otra pestaña)`}>
                 Ver demo
               </a>
-              <a href={project.repo} target="_blank" rel="noopener noreferrer" className="btn btn--ghost btn--sm">
+              <a href={project.repo} target="_blank" rel="noopener noreferrer" className="btn btn--ghost btn--sm" aria-label={`Código de ${project.titulo} (se abre en otra pestaña)`}>
                 Código
               </a>
             </div>
