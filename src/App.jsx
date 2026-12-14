@@ -5,6 +5,8 @@ import Skills from './components/Skills'
 import Projects from './components/Projects'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import GitHubActivity from './components/GitHubActivity'
+
 
 function App() {
   return (
@@ -16,6 +18,7 @@ function App() {
         <About />
         <Skills />
         <Projects />
+        <GitHubActivity/>
         <Contact />
       </main>
       <Footer />

@@ -27,6 +27,7 @@ skills-lock.json
 
 # Notas locales
 src/assets/importante.txt
+/diseno/reglas-de-diseno.md
 
 # Editor directories and files
 .vscode/*
