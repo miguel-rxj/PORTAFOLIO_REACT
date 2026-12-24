@@ -1,0 +1,99 @@
+.contact .contact__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.contact__card {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  text-decoration: none;
+  color: inherit;
+  background: transparent;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+  border-radius: var(--radius, 12px);
+  outline: none;
+}
+
+.contact__card:focus-visible {
+  outline: none;
+}
+
+.contact__card .contact__pixel-card {
+  --pixel-card-surface: #000000;
+  --pixel-card-edge: var(--border, #262626);
+  --pixel-card-edge-active: rgba(255, 255, 255, 0.22);
+  --pixel-card-highlight: rgba(255, 255, 255, 0.04);
+  --pixel-card-shadow: none;
+  width: 100%;
+  height: auto;
+  min-height: 136px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  background: var(--pixel-card-surface);
+  border: none;
+  border-radius: var(--radius, 12px);
+}
+
+.contact__card-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 28px 24px;
+  text-align: left;
+}
+
+.contact__card-label {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.contact__card-value {
+  color: var(--text);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease;
+}
+
+.contact__card:hover .contact__card-value,
+.contact__card:focus-visible .contact__card-value {
+  color: #ffffff;
+}
+
+.contact__card:focus-visible .contact__pixel-card {
+  box-shadow: 0 0 0 2px var(--accent, #0070f3);
+}
+
+@media (min-width: 600px) and (max-width: 959.98px) {
+  .contact .contact__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 599.98px) {
+  .contact .contact__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact__card .contact__pixel-card {
+    min-height: 112px;
+  }
+
+  .contact__card-content {
+    padding: 22px 20px;
+  }
+}
