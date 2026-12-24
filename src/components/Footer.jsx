@@ -1,4 +1,4 @@
-import LaserFlow from './LaserFlow'
+import PixelSnow from './PixelSnow'
 import './Footer.css'
 
 const socialLinks = [
@@ -11,42 +11,43 @@ function Footer() {
   return (
     <footer className="footer">
       <div className="footer__background" aria-hidden="true">
-        <LaserFlow
-          beamPosition={0.7}
-          surfaceLevel={0.85}
+        <PixelSnow
           color="#ffffff"
-          intensity={1.8}
-          flare={1.5}
-          spread={1.5}
-          spill={1}
-          fog={0.2}
-          dust={1.6}
-          seed={1}
-          dpr={1}
+          variant="snowflake"
+          density={0.1}
+          speed={1}
+          wind={0.25}
+          flakeSize={1}
+          pixelSize={3}
+          glow={0.8}
+          mouseInteraction={true}
+          accumulate
         />
       </div>
-      <div className="footer__navigation">
-        <nav aria-labelledby="footer-social-title">
-          <h2 id="footer-social-title" className="footer__heading mono">Conectemos</h2>
-          <ul className="footer__links">
-            {socialLinks.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  target={link.external ? '_blank' : undefined}
-                  rel={link.external ? 'noopener noreferrer' : undefined}
-                >
-                  {link.label}
-                  {link.external ? <><span aria-hidden="true"> ↗</span><span className="visually-hidden"> (se abre en otra pestaña)</span></> : null}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </div>
-      <div className="footer__meta">
-        <p>© {new Date().getFullYear()} Miguel Dev. Todos los derechos reservados.</p>
-        <p className="mono">Hecho con React + Vite</p>
+      <div className="footer__content">
+        <div className="footer__navigation">
+          <nav aria-labelledby="footer-social-title">
+            <h2 id="footer-social-title" className="footer__heading mono">Conectemos</h2>
+            <ul className="footer__links">
+              {socialLinks.map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    target={link.external ? '_blank' : undefined}
+                    rel={link.external ? 'noopener noreferrer' : undefined}
+                  >
+                    {link.label}
+                    {link.external ? <><span aria-hidden="true"> ↗</span><span className="visually-hidden"> (se abre en otra pestaña)</span></> : null}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+        <div className="footer__meta">
+          <p>© {new Date().getFullYear()} Miguel Dev. Todos los derechos reservados.</p>
+          <p className="mono">Hecho con React + Vite</p>
+        </div>
       </div>
     </footer>
   )
