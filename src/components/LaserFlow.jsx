@@ -564,6 +564,7 @@ export const LaserFlow = ({
       colorKey: '',
       tints: buildTints([0.22, 0.28, 1]),
       observed: null,
+      surface: null,
       pointer: { x: 0, y: 0, inside: false },
       lens: { x: 0, y: 0, vx: 0, vy: 0, strength: 0, placed: false },
       reveal: { src: '', ready: false, width: 1, height: 1, image: null }
@@ -622,41 +623,50 @@ export const LaserFlow = ({
       reveal.image = image;
     };
 
-    const measure = (s, width, height) => {
+    const refreshSurface = s => {
       const element = s.surfaceRef?.current ?? null;
       if (element !== state.observed) {
         if (state.observed) resizeObserver.unobserve(state.observed);
         if (element) resizeObserver.observe(element);
         state.observed = element;
+        state.surface = null;
       }
-      if (element) {
-        const box = container.getBoundingClientRect();
-        const rect = element.getBoundingClientRect();
-        if (rect.width > 0) {
-          const computed = getComputedStyle(element);
-          const radius = Math.max(
-            parseFloat(computed.borderTopLeftRadius) || 0,
-            parseFloat(computed.borderTopRightRadius) || 0
-          );
-          return {
-            left: rect.left - box.left,
-            top: rect.top - box.top,
-            right: rect.right - box.left,
-            bottom: rect.bottom - box.top,
-            radius: Math.min(radius, rect.width / 2, rect.height / 2),
-            real: true
-          };
-        }
+      if (!element) {
+        state.surface = null;
+        return;
       }
-      return {
-        left: -width * 2,
-        top: s.surfaceLevel * height,
-        right: width * 3,
-        bottom: height * 3,
-        radius: 0,
-        real: false
-      };
+      const box = container.getBoundingClientRect();
+      const rect = element.getBoundingClientRect();
+      if (rect.width > 0) {
+        const computed = getComputedStyle(element);
+        const radius = Math.max(
+          parseFloat(computed.borderTopLeftRadius) || 0,
+          parseFloat(computed.borderTopRightRadius) || 0
+        );
+        state.surface = {
+          left: rect.left - box.left,
+          top: rect.top - box.top,
+          right: rect.right - box.left,
+          bottom: rect.bottom - box.top,
+          radius: Math.min(radius, rect.width / 2, rect.height / 2),
+          real: true
+        };
+      } else {
+        state.surface = null;
+      }
     };
+
+    const getSurface = (s, width, height) =>
+      state.surface?.real
+        ? state.surface
+        : {
+            left: -width * 2,
+            top: s.surfaceLevel * height,
+            right: width * 3,
+            bottom: height * 3,
+            radius: 0,
+            real: false
+          };
 
     const resize = () => {
       const width = Math.max(1, container.clientWidth);
@@ -674,6 +684,7 @@ export const LaserFlow = ({
       state.width = width;
       state.height = height;
       state.ratio = canvas.width / width;
+      refreshSurface(s);
       render();
     };
 
@@ -683,7 +694,7 @@ export const LaserFlow = ({
       resolveColor(s);
       const { width, height } = state;
       const scale = Math.max(0.2, Math.min(width / 585, height / 507));
-      let surface = measure(s, width, height);
+      let surface = getSurface(s, width, height);
       let beamX = s.beamPosition * width;
       if (surface.real) {
         const margin = surface.radius + 6;
@@ -880,6 +891,7 @@ export const LaserFlow = ({
     };
 
     wakeRef.current = () => {
+      refreshSurface(settingsRef.current);
       if (!raf) render();
       wake();
     };

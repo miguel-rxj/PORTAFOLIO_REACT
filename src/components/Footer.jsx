@@ -1,14 +1,6 @@
 import LaserFlow from './LaserFlow'
 import './Footer.css'
 
-const quickLinks = [
-  { label: 'Inicio', href: '#inicio' },
-  { label: 'Sobre mí', href: '#sobre-mi' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Proyectos', href: '#proyectos' },
-  { label: 'Contacto', href: '#contacto' },
-]
-
 const socialLinks = [
   { label: 'GitHub', href: 'https://github.com/miguel-rxj', external: true },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/miguel-21-rxj/', external: true },
@@ -34,14 +26,6 @@ function Footer() {
         />
       </div>
       <div className="footer__navigation">
-        <nav aria-labelledby="footer-quick-title">
-          <h2 id="footer-quick-title" className="footer__heading mono">Accesos rápidos</h2>
-          <ul className="footer__links">
-            {quickLinks.map((link) => (
-              <li key={link.href}><a href={link.href}>{link.label}</a></li>
-            ))}
-          </ul>
-        </nav>
         <nav aria-labelledby="footer-social-title">
           <h2 id="footer-social-title" className="footer__heading mono">Conectemos</h2>
           <ul className="footer__links">

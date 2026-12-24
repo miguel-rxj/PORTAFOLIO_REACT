@@ -38,7 +38,7 @@ function GitHubActivity({ username = GITHUB_USER, limit = 6 }) {
       })
 
     return () => {
-      controller.abort()
+      controllerRef.current?.abort()
     }
   }, [username, limit])
 
@@ -74,17 +74,26 @@ function GitHubActivity({ username = GITHUB_USER, limit = 6 }) {
   // [Módulo 1 - Fundamentos y ES6+: optional chaining (?.) y nullish coalescing (??)]
   const languageFilters = useMemo(() => {
     const top = state.data?.stats?.topLanguages ?? []
-    return ['Todos', ...top.map((item) => item.name)]
+    return ['Todos', ...top.map((item) => item?.name).filter(Boolean)]
   }, [state.data])
 
   // [Módulo 2 - Métodos de Arrays y Objetos: .filter() para filtrar repositorios por lenguaje]
   const visibleRepos = useMemo(() => {
-    const repos = state.data?.repos ?? []
+    const repos = Array.isArray(state.data?.repos)
+      ? state.data.repos.filter(Boolean)
+      : []
     if (selectedLanguage === 'Todos') return repos
-    return repos.filter((repo) => repo.language === selectedLanguage)
+    return repos.filter((repo) => (repo.language || 'Otros') === selectedLanguage)
   }, [state.data, selectedLanguage])
 
   const stats = state.data?.stats
+
+  const handleCardPointerMove = (event) => {
+    const card = event.currentTarget
+    const rect = card.getBoundingClientRect()
+    card.style.setProperty('--x', `${event.clientX - rect.left}px`)
+    card.style.setProperty('--y', `${event.clientY - rect.top}px`)
+  }
 
   return (
     <section
@@ -177,7 +186,7 @@ function GitHubActivity({ username = GITHUB_USER, limit = 6 }) {
       {state.data ? (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '32px' }}>
           <div className="skills__grid">
-            <article className="card">
+            <article className="card github__repos-card" onPointerMove={handleCardPointerMove}>
               <span className="card__title mono">Repositorios activos</span>
               <p className="section__title" style={{ margin: 0 }}>
                 {formatCompactNumber(stats?.totalRepos ?? 0)}
@@ -189,24 +198,16 @@ function GitHubActivity({ username = GITHUB_USER, limit = 6 }) {
             </article>
 
             <article className="card">
-              <span className="card__title mono">Impacto</span>
-              <p className="section__title" style={{ margin: 0 }}>
-                {formatCompactNumber(stats?.totalStars ?? 0)}{' '}
-                <span className="card__text" style={{ fontSize: '14px' }}>estrellas</span>
-              </p>
-              <p className="card__text">
-                {formatCompactNumber(stats?.totalForks ?? 0)} forks acumulados en repositorios propios.
-              </p>
-            </article>
-
-            <article className="card">
               <span className="card__title mono">Lenguajes detectados</span>
               <ul className="pill-list">
-                {(stats?.topLanguages ?? []).slice(0, 5).map(({ name, count }) => (
-                  <li key={name} className="pill mono" translate="no">
-                    {name} ({count})
-                  </li>
-                ))}
+                {(stats?.topLanguages ?? [])
+                  .filter((item) => item?.name)
+                  .slice(0, 5)
+                  .map(({ name, count }) => (
+                    <li key={name} className="pill mono" translate="no">
+                      {name} ({count ?? 0})
+                    </li>
+                  ))}
               </ul>
             </article>
           </div>
@@ -240,41 +241,68 @@ function GitHubActivity({ username = GITHUB_USER, limit = 6 }) {
           ) : null}
 
           <div className="projects__grid">
-            {visibleRepos.map((repo) => (
-              <article key={repo.id} className="card card--hover">
-                <h3 className="card__title" translate="no">{repo.name}</h3>
-                <p className="card__text">{repo.description}</p>
+            {visibleRepos.length > 0 ? (
+              visibleRepos.map((repo) => {
+                const name = repo.name || 'Repositorio sin nombre'
+                const description = repo.description?.trim() || 'Repositorio sin descripción.'
+                const language = repo.language || 'Otros'
 
-                <ul className="pill-list">
-                  <li className="pill mono" translate="no">{repo.language}</li>
-                  <li className="pill mono">★ {formatCompactNumber(repo.stars)}</li>
-                  <li className="pill" title={formatDate(repo.updatedAt)}>
-                    {formatRelativeTime(repo.updatedAt)}
-                  </li>
-                </ul>
-
-                <div className="card__actions">
-                  {repo.homepage ? (
-                    <a
-                      href={repo.homepage}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn btn--primary btn--sm"
+                return (
+                  <article key={repo.id ?? repo.htmlUrl ?? name} className="card card--hover">
+                    <h3
+                      className="card__title"
+                      translate="no"
+                      style={{ overflowWrap: 'anywhere', minWidth: 0 }}
                     >
-                      Ver demo
-                    </a>
-                  ) : null}
-                  <a
-                    href={repo.htmlUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn--ghost btn--sm"
-                  >
-                    Código <span aria-hidden="true">↗</span>
-                  </a>
-                </div>
+                      {name}
+                    </h3>
+                    <p className="card__text">{description}</p>
+
+                    <ul className="pill-list">
+                      <li className="pill mono" translate="no">{language}</li>
+                      <li
+                        className="pill"
+                        title={repo.updatedAt ? formatDate(repo.updatedAt) : undefined}
+                      >
+                        {formatRelativeTime(repo.updatedAt)}
+                      </li>
+                    </ul>
+
+                    <div className="card__actions">
+                      {repo.homepage ? (
+                        <a
+                          href={repo.homepage}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn--primary btn--sm"
+                        >
+                          Ver demo
+                        </a>
+                      ) : null}
+                      {repo.htmlUrl ? (
+                        <a
+                          href={repo.htmlUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn--ghost btn--sm"
+                        >
+                          Código <span aria-hidden="true">↗</span>
+                        </a>
+                      ) : null}
+                    </div>
+                  </article>
+                )
+              })
+            ) : (
+              <article className="card">
+                <h3 className="card__title">Sin repositorios para mostrar</h3>
+                <p className="card__text">
+                  {selectedLanguage === 'Todos'
+                    ? 'No se encontraron repositorios públicos para este perfil. Prueba a actualizar los datos.'
+                    : `No hay repositorios en ${selectedLanguage}. Prueba con otro lenguaje.`}
+                </p>
               </article>
-            ))}
+            )}
           </div>
         </div>
       ) : null}

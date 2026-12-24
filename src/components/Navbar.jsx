@@ -32,7 +32,9 @@ function Navbar() {
       }}
     >
       <div className="navbar__inner">
-        <a href="#inicio" className="navbar__logo" aria-label="Miguel Dev, inicio">Miguel Dev</a>
+        <a href="#inicio" className="navbar__logo">
+          <img src="/LogoXV.svg" alt="Miguel Dev" height="32" />
+        </a>
 
         <button
           ref={toggleRef}

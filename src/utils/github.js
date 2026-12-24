@@ -28,28 +28,23 @@ export function processRepositories(rawRepos, { limit = 6 } = {}) {
       htmlUrl: repo.html_url,
       homepage: repo.homepage ? repo.homepage : null,
       language: repo.language ?? 'Otros',
-      stars: repo.stargazers_count ?? 0,
-      forks: repo.forks_count ?? 0,
       updatedAt: repo.pushed_at ?? repo.updated_at ?? null,
       topics: Array.isArray(repo.topics) ? repo.topics : [],
     }))
 
   // [Módulo 2 - Métodos de Arrays y Objetos: copia inmutable con spread y ordenamiento con .sort()]
-  const sortedRepos = [...activeRepos].sort((a, b) => {
-    if (b.stars !== a.stars) return b.stars - a.stars
-    return new Date(b.updatedAt ?? 0).getTime() - new Date(a.updatedAt ?? 0).getTime()
-  })
+  const sortedRepos = [...activeRepos].sort(
+    (a, b) => new Date(b.updatedAt ?? 0).getTime() - new Date(a.updatedAt ?? 0).getTime(),
+  )
 
   // [Módulo 2 - Métodos de Arrays y Objetos: agregación de estadísticas con .reduce()]
   const summary = activeRepos.reduce(
     (acc, repo) => {
       acc.totalRepos += 1
-      acc.totalStars += repo.stars
-      acc.totalForks += repo.forks
       acc.languages[repo.language] = (acc.languages[repo.language] ?? 0) + 1
       return acc
     },
-    { totalRepos: 0, totalStars: 0, totalForks: 0, languages: {} },
+    { totalRepos: 0, languages: {} },
   )
 
   // [Módulo 2 - Métodos de Arrays y Objetos: Object.entries() y destructuring de tuplas]
@@ -61,8 +56,6 @@ export function processRepositories(rawRepos, { limit = 6 } = {}) {
     repos: sortedRepos.slice(0, Math.max(1, limit)),
     stats: {
       totalRepos: summary.totalRepos,
-      totalStars: summary.totalStars,
-      totalForks: summary.totalForks,
       topLanguages,
     },
   }

@@ -4,7 +4,7 @@ const perfil = `const developer = {
   name: "Miguel Reynaga",
   role: "Frontend Developer",
   location: "Lima, Perú",
-  stack: ["React", "Wordpress", "UI/UX"],
+  stack: ["React", "WordPress", "UI/UX"],
   openToWork: true,
 }`
 
