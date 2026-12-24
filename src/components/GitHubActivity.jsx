@@ -349,25 +349,16 @@ function GitHubActivity({ username = GITHUB_USER, limit = 6 }) {
         {hasData ? (
           <div className="gh-results">
             {languageFilters.length > 2 ? (
-              <div className="pill-list" role="group" aria-label="Filtrar repositorios por lenguaje">
+              <div className="gh-filters" role="group" aria-label="Filtrar repositorios por lenguaje">
                 {languageFilters.map((lang) => {
                   const isActive = selectedLanguage === lang
                   return (
                     <button
                       key={lang}
                       type="button"
-                      className="pill mono"
+                      className="gh-filter"
                       aria-pressed={isActive}
                       onClick={() => setSelectedLanguage(lang)}
-                      style={
-                        isActive
-                          ? {
-                              borderColor: 'var(--accent)',
-                              color: 'var(--text)',
-                              background: 'var(--surface-soft)',
-                            }
-                          : undefined
-                      }
                     >
                       {lang}
                     </button>
